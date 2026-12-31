@@ -3,9 +3,8 @@ name: Fork Sync
 permissions:
   contents: write
 
+# Fluentic PDF, 2026-12-31. Publishing this fork must be explicit.
 on:
-  schedule:
-    - cron: "0 0 * * *"
   workflow_dispatch:
 
 env:

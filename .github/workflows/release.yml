@@ -1,16 +1,9 @@
-# GitHub Actions workflow for automatic build and release
-# Triggers on push to main branch
 # Builds the project, creates a zip package, and publishes to GitHub Releases
 
 name: Build and Release
 
+# Fluentic PDF, 2026-12-31. Publishing this fork must be explicit.
 on:
-  workflow_run:
-    workflows: ["Build Tauri"]
-    types:
-      - completed
-    branches:
-      - main
   workflow_dispatch:
 
 # Prevent concurrent builds

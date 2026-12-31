@@ -1,16 +1,22 @@
 /**
  * Site configuration
  */
+export const sourceRepository = 'https://github.com/YingLi-kid/Fluentic-PDF';
+export const release = 'v1.0.0';
+
 export const siteConfig = {
-  name: 'PDFCraft',
+  name: 'Fluentic PDF',
   description: 'Professional PDF Tools - Free, Private & Browser-Based. Merge, split, compress, convert, and edit PDF files online without uploading to servers.',
-  url: 'https://pdfcraft.devtoolcafe.com',
-  ogImage: '/images/og-image.png',
+  url: 'https://pdf.fluentic.app',
+  ogImage: '/images/fluentic-pdf.png',
   links: {
-    github: 'https://github.com/PDFCraftTool/pdfcraft',
-    twitter: 'https://twitter.com/pdfcraft',
+    github: sourceRepository,
+    source: `${sourceRepository}/tree/${release}`,
+    download: `${sourceRepository}/archive/refs/tags/${release}.zip`,
+    license: `${sourceRepository}/blob/${release}/LICENSE`,
+    upstream: 'https://github.com/PDFCraftTool/pdfcraft',
   },
-  creator: 'PDFCraft Team',
+  creator: 'Fluentic and PDFCraft contributors',
   keywords: [
     'PDF tools',
     'PDF editor',
@@ -25,9 +31,8 @@ export const siteConfig = {
   ],
   // SEO-related settings
   seo: {
-    titleTemplate: '%s | PDFCraft',
-    defaultTitle: 'PDFCraft - Professional PDF Tools',
-    twitterHandle: '@pdfcraft',
+    titleTemplate: '%s | Fluentic PDF',
+    defaultTitle: 'Fluentic PDF - Professional PDF Tools',
     locale: 'en_US',
   },
 };

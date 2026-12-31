@@ -4,6 +4,7 @@ import React, { useCallback, useRef, useState, useEffect } from 'react';
 import { useTranslations } from 'next-intl';
 import { UploadCloud, File, Plus, X, Lock, Loader2 } from 'lucide-react';
 import { isTauri } from '@/lib/tauri-bridge';
+import { useFileHandoff } from './FileHandoff';
 
 export interface FileUploaderProps {
   /** Accepted file types (MIME types or extensions) */
@@ -26,6 +27,8 @@ export interface FileUploaderProps {
   label?: string;
   /** Custom description text */
   description?: string;
+  /** Keep room for the selected file list when adding more files. */
+  compact?: boolean;
 }
 
 /**
@@ -46,6 +49,7 @@ export const FileUploader: React.FC<FileUploaderProps> = ({
   disabled = false,
   label,
   description,
+  compact = false,
 }) => {
   const t = useTranslations('common');
   const tErrors = useTranslations('errors');
@@ -188,7 +192,10 @@ export const FileUploader: React.FC<FileUploaderProps> = ({
         type: 'application/pdf',
       }) as File;
 
-      const updatedAccumulator = [...decryptedFilesAccumulator, unlockedFile];
+      // Keep the original selection order even when only some PDFs need a password.
+      const updatedAccumulator = [...decryptedFilesAccumulator];
+      const position = updatedAccumulator.indexOf(fileToDecrypt);
+      updatedAccumulator[position] = unlockedFile;
       setDecryptedFilesAccumulator(updatedAccumulator);
       setPassword('');
 
@@ -228,21 +235,18 @@ export const FileUploader: React.FC<FileUploaderProps> = ({
     if (valid.length > 0) {
       // Async scan for encrypted PDF files
       const encryptedList: File[] = [];
-      const unencryptedList: File[] = [];
 
       for (const file of valid) {
         const isEncrypted = await checkIsEncrypted(file);
         if (isEncrypted) {
           encryptedList.push(file);
-        } else {
-          unencryptedList.push(file);
         }
       }
 
       if (encryptedList.length > 0) {
         // Initialize the decryption state machine queue
         setEncryptPendingFiles(encryptedList);
-        setDecryptedFilesAccumulator(unencryptedList);
+        setDecryptedFilesAccumulator(valid);
         setEncryptCurrentIndex(0);
         setPassword('');
         setDecryptError(null);
@@ -252,6 +256,18 @@ export const FileUploader: React.FC<FileUploaderProps> = ({
       }
     }
   }, [disabled, validateFiles, onError, onFilesSelected]);
+
+  // Keep the same checks (format, limits and encrypted PDFs) as a manual drop.
+  const handoff = useFileHandoff();
+  useEffect(() => {
+    if (disabled) return;
+    const files = handoff?.take(window.location.pathname);
+    if (files) {
+      void handleFiles(files).then(() => {
+        requestAnimationFrame(() => dropZoneRef.current?.scrollIntoView?.({ block: 'start' }));
+      });
+    }
+  }, [disabled, handoff, handleFiles]);
 
   const handleDragEnter = useCallback((e: React.DragEvent) => {
     e.preventDefault();
@@ -481,7 +497,7 @@ export const FileUploader: React.FC<FileUploaderProps> = ({
 
   const baseStyles = `
     relative flex flex-col items-center justify-center
-    w-full min-h-[250px] p-10
+    w-full scroll-mt-24 ${compact ? 'p-4' : 'min-h-[250px] p-10'}
     border-2 border-dashed
     rounded-[2rem]
     transition-all duration-300
@@ -530,6 +546,11 @@ export const FileUploader: React.FC<FileUploaderProps> = ({
         disabled={disabled}
       />
 
+      {compact ? (
+        <span className="flex items-center gap-2 font-medium">
+          <Plus size={18} aria-hidden="true" />{label || t('buttons.add')}
+        </span>
+      ) : <>
       {/* Decorative background blob */}
       <div className="absolute inset-0 overflow-hidden rounded-[2rem] pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-500">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-[hsl(var(--color-primary)/0.03)] rounded-full blur-3xl" />
@@ -575,6 +596,7 @@ export const FileUploader: React.FC<FileUploaderProps> = ({
         </div>
       )}
 
+      </>}
       {/* Drag overlay */}
       {isDragging && (
         <div className="absolute inset-0 flex flex-col items-center justify-center bg-[hsl(var(--color-background)/0.9)] backdrop-blur-sm rounded-[2rem] z-10 transition-opacity duration-200">

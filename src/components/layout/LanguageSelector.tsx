@@ -19,7 +19,7 @@ const LANGUAGE_PREFERENCE_KEY = 'pdfcraft-language-preference';
  */
 export function saveLanguagePreference(locale: Locale): void {
   if (typeof window !== 'undefined') {
-    localStorage.setItem(LANGUAGE_PREFERENCE_KEY, locale);
+    try { localStorage.setItem(LANGUAGE_PREFERENCE_KEY, locale); } catch { /* Storage may be disabled. */ }
   }
 }
 
@@ -28,7 +28,8 @@ export function saveLanguagePreference(locale: Locale): void {
  */
 export function getLanguagePreference(): Locale | null {
   if (typeof window !== 'undefined') {
-    const stored = localStorage.getItem(LANGUAGE_PREFERENCE_KEY);
+    let stored: string | null;
+    try { stored = localStorage.getItem(LANGUAGE_PREFERENCE_KEY); } catch { return null; }
     if (stored && locales.includes(stored as Locale)) {
       return stored as Locale;
     }

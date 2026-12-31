@@ -1,10 +1,7 @@
 name: Build Tauri
 
+# Fluentic PDF, 2026-12-31. Publishing this fork must be explicit.
 on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
   workflow_dispatch:
 
 env:

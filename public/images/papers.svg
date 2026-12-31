@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340" fill="none">
+  <defs>
+    <linearGradient id="back" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#554cf7"/><stop offset=".57" stop-color="#3566ff"/><stop offset="1" stop-color="#2c4be9"/>
+    </linearGradient>
+    <linearGradient id="mid" x1="0" y1="0" x2=".8" y2="1">
+      <stop stop-color="#ebffff"/><stop offset=".3" stop-color="#95e5ff"/><stop offset=".7" stop-color="#6fb2ff"/><stop offset="1" stop-color="#5087ff"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2=".72" y2="1">
+      <stop stop-color="#fff"/><stop offset=".59" stop-color="#fbfdff"/><stop offset="1" stop-color="#e0eaff"/>
+    </linearGradient>
+    <linearGradient id="fold" x1=".65" y1=".18" x2=".4" y2=".75">
+      <stop stop-color="#eef3ff"/><stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+    <linearGradient id="red" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#ff836e"/><stop offset=".64" stop-color="#ff4b54"/><stop offset="1" stop-color="#ee3043"/>
+    </linearGradient>
+    <filter id="shadow" x="-60%" y="-60%" width="230%" height="240%">
+      <feDropShadow dx="6" dy="19" stdDeviation="15" flood-color="#123fba" flood-opacity=".27"/>
+    </filter>
+    <filter id="lift" x="-60%" y="-60%" width="230%" height="240%">
+      <feDropShadow dx="1" dy="6" stdDeviation="6" flood-color="#173f99" flood-opacity=".23"/>
+    </filter>
+    <filter id="blur" x="-60%" y="-300%" width="230%" height="800%"><feGaussianBlur stdDeviation="12"/></filter>
+    <path id="spark" d="M0-17C1-6 5-1 15 0 5 1 1 6 0 17-1 6-5 1-15 0-5-1-1-6 0-17Z"/>
+  </defs>
+  <g transform="rotate(-15 300 169)">
+    <ellipse cx="305" cy="168" rx="274" ry="94" stroke="#fff" stroke-opacity=".74" stroke-width="1.6"/>
+    <ellipse cx="305" cy="168" rx="302" ry="115" stroke="#779ffe" stroke-width="1.4" stroke-dasharray="3 8" stroke-opacity=".62"/>
+    <circle cx="44" cy="140" r="5" fill="white"/>
+    <circle cx="559" cy="202" r="5" fill="#4b78ff"/>
+  </g>
+  <ellipse cx="326" cy="298" rx="122" ry="10" filter="url(#blur)" fill="#245bda" opacity=".26"/>
+  <g transform="rotate(22 357 175)" filter="url(#shadow)">
+    <rect x="274" y="63" width="170" height="222" rx="15" fill="#233cd5"/>
+    <rect x="273" y="59" width="170" height="222" rx="15" fill="url(#back)" stroke="#769eff" stroke-width="1.5"/>
+    <path d="M297 82h115m-115 14h76m-76 14h96" stroke="#94c2ff" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <g transform="rotate(3 314 161)" filter="url(#shadow)">
+    <rect x="233" y="53" width="172" height="224" rx="15" fill="#4889fa"/>
+    <rect x="232" y="49" width="172" height="224" rx="15" fill="url(#mid)" stroke="#e6faff" stroke-width="2"/>
+  </g>
+  <g transform="translate(167 66) rotate(-14 90 105) skewX(-3)">
+    <g filter="url(#shadow)">
+      <path d="M17 5h119l49 50v160q0 16-17 16H17q-17 0-17-16V21Q0 5 17 5Z" fill="#bbcdfc"/>
+      <path d="M17 0h119l49 50v160q0 16-17 16H17q-17 0-17-16V16Q0 0 17 0Z" fill="url(#paper)" stroke="white" stroke-width="2"/>
+    </g>
+    <path d="M136 0v35q0 15 15 15h34" fill="url(#fold)" filter="url(#lift)"/>
+    <g filter="url(#lift)">
+      <rect x="-9" y="45" width="110" height="53" rx="11" fill="#dc273f"/>
+      <rect x="-10" y="42" width="110" height="53" rx="11" fill="url(#red)"/>
+      <text x="45" y="81" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" letter-spacing="1" font-weight="900" fill="white">PDF</text>
+    </g>
+    <path d="M30 127h76" stroke="#7d9cff" stroke-width="10" stroke-linecap="round"/>
+    <path d="M30 151h121M30 171h111M30 191h68" stroke="#ccdafa" stroke-width="8" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(467 203) rotate(14)" filter="url(#lift)">
+    <path d="m-32 23 99-38-38 83-16-32Z" fill="#fcfdff"/>
+    <path d="m-32 23 99-38-56 51Z" fill="#edf4ff"/>
+    <path d="M7 33 67-15 18 41l-9 20Z" fill="#729bff"/>
+    <path d="M9 61 18 41l7 12Z" fill="#4875f4"/>
+  </g>
+  <use href="#spark" x="110" y="84" fill="#437bff"/>
+  <use href="#spark" transform="translate(494 118) scale(.82)" fill="#fff"/>
+  <use href="#spark" transform="translate(127 249) scale(.62)" fill="#fff"/>
+  <circle cx="146" cy="124" r="3.5" fill="#7ca2ff"/>
+  <circle cx="457" cy="67" r="4.5" fill="white"/>
+</svg>

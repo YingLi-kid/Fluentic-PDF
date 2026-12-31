@@ -1,21 +1,12 @@
 # =============================================================================
 # Docker Image Build and Publish Workflow
-# Automatically builds and publishes Docker images to GitHub Container Registry
 # Optimized: Uses parallel matrix builds with native runners for each platform
 # =============================================================================
 
 name: Docker Build & Publish
 
+# Fluentic PDF, 2026-12-31. Publishing this fork must be explicit.
 on:
-  push:
-    branches:
-      - main
-    tags:
-      - 'v*.*.*'
-  pull_request:
-    branches:
-      - main
-  # Allow manual trigger
   workflow_dispatch:
 
 env:

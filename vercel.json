@@ -8,6 +8,10 @@
     {
       "source": "/pdfjs-viewer/viewer.html",
       "destination": "/pdfjs-viewer/viewer/"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
     }
   ],
   "headers": [

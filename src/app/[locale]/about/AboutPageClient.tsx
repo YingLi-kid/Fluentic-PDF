@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { Shield, Zap, Globe, Heart, Code, Users, ArrowRight } from 'lucide-react';
 import { Header } from '@/components/layout/Header';
+import { siteConfig, release } from '@/config/site';
 import { Footer } from '@/components/layout/Footer';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
@@ -66,6 +67,13 @@ export default function AboutPageClient({ locale }: AboutPageClientProps) {
               </h1>
               <p className="text-lg text-[hsl(var(--color-muted-foreground))] mb-8">
                 {t('description', { brand: tCommon('brand'), count: allTools.length })}
+              </p>
+              <p className="mx-auto max-w-xl text-sm leading-7">
+                Fluentic PDF {release} · © Fluentic &amp; <a className="underline" href={siteConfig.links.upstream}>PDFCraft</a> contributors
+                <br />
+                <a className="underline" href={siteConfig.links.source}>GitHub</a> ·{' '}
+                <a className="underline" href={siteConfig.links.download}>Source ZIP</a> ·{' '}
+                <a className="underline" href={siteConfig.links.license}>AGPL-3.0</a> · No warranty
               </p>
             </div>
           </div>

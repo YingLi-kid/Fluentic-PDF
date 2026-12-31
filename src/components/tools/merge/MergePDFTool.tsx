@@ -120,6 +120,7 @@ export function MergePDFTool({ className = '' }: MergePDFToolProps) {
     e.preventDefault();
     e.stopPropagation();
     if (draggedIndex !== null && draggedIndex !== targetIndex) {
+      setResult(null);
       setFiles(prev => {
         const newFiles = [...prev];
         const [draggedFile] = newFiles.splice(draggedIndex, 1);
@@ -144,6 +145,7 @@ export function MergePDFTool({ className = '' }: MergePDFToolProps) {
    */
   const handleMoveUp = useCallback((index: number) => {
     if (index === 0) return;
+    setResult(null);
     setFiles(prev => {
       const newFiles = [...prev];
       [newFiles[index - 1], newFiles[index]] = [newFiles[index], newFiles[index - 1]];
@@ -155,6 +157,7 @@ export function MergePDFTool({ className = '' }: MergePDFToolProps) {
    * Move file down in the list
    */
   const handleMoveDown = useCallback((index: number) => {
+    setResult(null);
     setFiles(prev => {
       if (index === prev.length - 1) return prev;
       const newFiles = [...prev];
@@ -246,7 +249,8 @@ export function MergePDFTool({ className = '' }: MergePDFToolProps) {
         onFilesSelected={handleFilesSelected}
         onError={handleUploadError}
         disabled={isProcessing}
-        label={tTools('mergePdf.uploadLabel') || 'Upload PDF Files'}
+        compact={files.length > 0}
+        label={files.length ? `${t('buttons.add')} PDF` : tTools('mergePdf.uploadLabel')}
         description={tTools('mergePdf.uploadDescription') || 'Drag and drop PDF files here, or click to browse. You can add multiple files.'}
       />
 
@@ -393,7 +397,7 @@ export function MergePDFTool({ className = '' }: MergePDFToolProps) {
               type="checkbox"
               id="preserve-bookmarks"
               checked={preserveBookmarks}
-              onChange={(e) => setPreserveBookmarks(e.target.checked)}
+              onChange={(e) => { setPreserveBookmarks(e.target.checked); setResult(null); }}
               disabled={isProcessing}
               aria-describedby="preserve-bookmarks-description"
               className="w-4 h-4 rounded border-[hsl(var(--color-border))] text-[hsl(var(--color-primary))] focus:ring-[hsl(var(--color-primary))]"

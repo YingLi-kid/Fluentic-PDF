@@ -1,14 +1,9 @@
-# GitHub Actions workflow for automatic deployment to GitHub Pages
-# Triggers on push to main branch
 # Builds the project and deploys the static export to GitHub Pages
 
 name: Deploy to GitHub Pages
 
+# Fluentic PDF, 2026-12-31. Publishing this fork must be explicit.
 on:
-  push:
-    branches:
-      - main
-  # Allow manual trigger
   workflow_dispatch:
 
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
