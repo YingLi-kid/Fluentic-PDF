@@ -121,7 +121,7 @@ export default function HomePageClient({ locale, localizedToolContent: titles }:
       <header className={styles.header}>
         <div className={styles.bar}>
           <Link className={styles.brand} href={`/${locale}`} aria-label={siteConfig.name}>
-            <span className={styles.logo} />Fluentic <span>PDF</span>
+            <span className={styles.logo} style={{ backgroundImage: `url(${withBasePath(siteConfig.icon)})` }} />Fluentic <span>PDF</span>
           </Link>
           <nav>
             <Link href={`/${locale}`} aria-current="page">{t('common.navigation.home')}</Link>

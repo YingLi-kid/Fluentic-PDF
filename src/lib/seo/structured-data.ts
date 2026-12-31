@@ -319,7 +319,7 @@ export function generateOrganizationSchema(): OrganizationSchema {
     '@type': 'Organization',
     name: siteConfig.name,
     url: siteConfig.url,
-    logo: `${siteConfig.url}/favicon.svg`,
+    logo: `${siteConfig.url}${siteConfig.icon}`,
     sameAs: siteConfig.links.github ? [siteConfig.links.github] : [],
   };
 }

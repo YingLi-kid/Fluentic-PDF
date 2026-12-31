@@ -47,7 +47,7 @@ export const Footer: React.FC<FooterProps> = ({ locale }) => {
               className="group flex items-center gap-2.5 text-xl font-bold text-[hsl(var(--color-foreground))]"
               aria-label={`${t('brand')} - ${t('navigation.home')}`}
             >
-              <span className="h-8 w-8 shrink-0 bg-contain bg-no-repeat" style={{ backgroundImage: `url(${withBasePath('/favicon.svg')})` }} />
+              <span className="h-8 w-8 shrink-0 bg-contain bg-no-repeat" style={{ backgroundImage: `url(${withBasePath(siteConfig.icon)})` }} />
               <span data-testid="footer-brand-name">{t('brand')}</span>
             </Link>
             <p className="text-sm text-[hsl(var(--color-muted-foreground))] leading-relaxed max-w-xs">

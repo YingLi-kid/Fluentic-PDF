@@ -182,7 +182,7 @@ export const Header: React.FC<HeaderProps> = ({ locale, showSearch = true }) => 
               className="group flex items-center gap-2.5 text-xl font-bold text-[hsl(var(--color-foreground))] hover:opacity-90 transition-opacity"
               aria-label={`${t('brand')} - ${t('navigation.home')}`}
             >
-              <span className="h-9 w-9 shrink-0 bg-contain bg-no-repeat" style={{ backgroundImage: `url(${withBasePath('/favicon.svg')})` }} />
+              <span className="h-9 w-9 shrink-0 bg-contain bg-no-repeat" style={{ backgroundImage: `url(${withBasePath(siteConfig.icon)})` }} />
               <span className="whitespace-nowrap text-base sm:text-lg tracking-tight max-[370px]:sr-only" data-testid="brand-name">
                 {t('brand')}
               </span>

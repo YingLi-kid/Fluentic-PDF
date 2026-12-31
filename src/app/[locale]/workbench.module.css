@@ -39,7 +39,7 @@
 .bar { height: clamp(68px, 8.5vh, 90px); gap: clamp(32px, 5vw, 84px); }
 .brand { font-size: 23px; letter-spacing: -.95px; font-weight: 750; white-space: nowrap; }
 .brand > span:last-child { color: var(--accent); margin-inline-start: .2em; }
-.logo { width: 37px; height: 37px; margin-inline-end: 11px; background: url('/favicon.svg') center / contain no-repeat; }
+.logo { width: 37px; height: 37px; margin-inline-end: 11px; background: center / contain no-repeat; }
 .bar nav { gap: clamp(22px, 2.4vw, 42px); font-size: 15px; font-weight: 550; color: var(--muted); }
 .bar nav a:hover, .bar nav a[aria-current], .footer a:hover, .tabs button:hover { color: var(--accent); }
 .actions { margin-inline-start: auto; gap: 6px; }

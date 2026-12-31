@@ -8,9 +8,9 @@ export const metadata: Metadata = {
   description: siteConfig.description,
   metadataBase: new URL(siteConfig.url),
   icons: {
-    icon: '/favicon.svg',
-    shortcut: '/favicon.svg',
-    apple: '/favicon.svg',
+    icon: siteConfig.icon,
+    shortcut: siteConfig.icon,
+    apple: siteConfig.icon,
   },
 };
 

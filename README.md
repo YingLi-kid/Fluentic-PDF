@@ -1,6 +1,6 @@
 # Fluentic PDF
 
-[在线使用](https://pdf.fluentic.app/zh/) · [English](https://pdf.fluentic.app/en/) · [下载 v1.0.0 源码](https://github.com/YingLi-kid/Fluentic-PDF/archive/refs/tags/v1.0.0.zip) · [反馈问题](https://github.com/YingLi-kid/Fluentic-PDF/issues) · [AGPL-3.0](LICENSE)
+[在线使用](https://pdf.fluentic.app/zh/) · [English](https://pdf.fluentic.app/en/) · [下载 v1.0.1 源码](https://github.com/YingLi-kid/Fluentic-PDF/archive/refs/tags/v1.0.1.zip) · [反馈问题](https://github.com/YingLi-kid/Fluentic-PDF/issues) · [AGPL-3.0](LICENSE)
 
 ![Fluentic PDF](public/images/fluentic-pdf.png)
 
@@ -39,7 +39,7 @@ Serve the generated `out/` directory, including WebAssembly chunks, static route
 
 ## Source and changes
 
-- [v1.0.0 source](https://github.com/YingLi-kid/Fluentic-PDF/tree/v1.0.0) · [Modification notice](NOTICE.md) · [Original PDFCraft documentation](https://github.com/PDFCraftTool/pdfcraft/blob/56cdec89fa4c1ef7caf58af542666019806a1c88/README.md)
+- [v1.0.1 source](https://github.com/YingLi-kid/Fluentic-PDF/tree/v1.0.1) · [Modification notice](NOTICE.md) · [Original PDFCraft documentation](https://github.com/PDFCraftTool/pdfcraft/blob/56cdec89fa4c1ef7caf58af542666019806a1c88/README.md)
 - The public history starts with PDFCraft's original commits. Each release links to a corresponding source archive from the web interface. When distributing a modified build, update the project URLs and release reference in `src/config/site.ts` to point to your corresponding source.
 - For bug reports please include the browser, tool, steps, and a synthetic example. GitHub issues are public. Keep personal documents and credentials out of reports.
 

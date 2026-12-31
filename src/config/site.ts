@@ -2,12 +2,14 @@
  * Site configuration
  */
 export const sourceRepository = 'https://github.com/YingLi-kid/Fluentic-PDF';
-export const release = 'v1.0.0';
+export const release = 'v1.0.1';
 
 export const siteConfig = {
   name: 'Fluentic PDF',
   description: 'Professional PDF Tools - Free, Private & Browser-Based. Merge, split, compress, convert, and edit PDF files online without uploading to servers.',
   url: 'https://pdf.fluentic.app',
+  // SVGs have a one-year immutable cache policy. Bump this key when the mark changes.
+  icon: '/favicon.svg?v=fluentic-1',
   ogImage: '/images/fluentic-pdf.png',
   links: {
     github: sourceRepository,

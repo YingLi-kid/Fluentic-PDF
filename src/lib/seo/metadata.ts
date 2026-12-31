@@ -101,9 +101,9 @@ export function generateBaseMetadata(options: PageMetadataOptions): Metadata {
         'max-video-preview': -1,
       },
     icons: {
-      icon: '/favicon.svg',
-      shortcut: '/favicon.svg',
-      apple: '/favicon.svg',
+      icon: siteConfig.icon,
+      shortcut: siteConfig.icon,
+      apple: siteConfig.icon,
     },
     alternates: {
       canonical: canonicalUrl,
